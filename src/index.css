@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource/cairo/arabic-600.css";
+@import "@fontsource/cairo/arabic-900.css";
+@import "@fontsource/cairo/latin-600.css";
+@import "@fontsource/cairo/latin-900.css";
+
+html, body, #root { margin: 0; height: 100%; overflow: hidden; background: #07060f; }
+body { font-family: Cairo, Tahoma, sans-serif; font-weight: 600; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+canvas { display: block; }
+button { cursor: pointer; }
+
+@layer components {
+  .title {
+    font-weight: 900; line-height: 1.5; padding-block: .08em;
+    background: linear-gradient(180deg, #fff7d6 25%, #fbbf24 55%, #b45309 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 0 #2a1205) drop-shadow(0 0 22px rgba(251, 146, 60, .45));
+  }
+  .title-red { color: #fecaca; text-shadow: 0 0 14px #dc2626, 0 2px 2px #000; }
+  .panel {
+    border-radius: 1rem; background: linear-gradient(160deg, rgba(30, 27, 60, .86), rgba(8, 7, 18, .9));
+    border: 1px solid rgba(167, 139, 250, .25); box-shadow: 0 10px 40px rgba(0, 0, 0, .55); backdrop-filter: blur(8px);
+  }
+  .btn-primary {
+    border-radius: .9rem; padding: .6rem 1.5rem; font-weight: 900; color: #2a1205;
+    background: linear-gradient(180deg, #fde68a, #f59e0b 60%, #d97706);
+    box-shadow: 0 5px 0 #7c2d12, 0 0 30px rgba(245, 158, 11, .45); transition: transform .1s, filter .15s;
+  }
+  .btn-primary:hover { filter: brightness(1.12); transform: translateY(-2px); }
+  .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #7c2d12; }
+  .btn-secondary { border-radius: .9rem; padding: .6rem 1rem; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); }
+  .btn-secondary:hover { background: rgba(255, 255, 255, .17); }
+  .btn-ghost { height: 2.6rem; width: 2.6rem; border-radius: .8rem; background: rgba(0, 0, 0, .5); border: 1px solid rgba(255, 255, 255, .15); }
+}
+
+kbd { background: rgba(255,255,255,.12); border-radius: 6px; padding: 1px 8px; font-family: inherit; font-size: .8em; }
+
+.card { animation: rise .45s cubic-bezier(.2, 1.4, .4, 1) both; border: 2px solid var(--c); transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 0 35px var(--c); }
+.ready { animation: glow 1.3s ease-in-out infinite; }
+.pop { animation: pop .18s ease-out; }
+.fade { animation: fade .35s both; }
+.banner { animation: banner 2.6s both; }
+
+@keyframes rise { from { opacity: 0; translate: 0 50px; } }
+@keyframes glow { 50% { box-shadow: 0 0 22px 4px var(--c); } }
+@keyframes pop { from { scale: 1.5; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes banner {
+  0% { opacity: 0; scale: 1.6; }
+  12% { opacity: 1; scale: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; translate: 0 -30px; }
+}
