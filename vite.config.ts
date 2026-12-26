@@ -4,6 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 
 export default defineConfig({
-  base: '/my-game/', /petit/ <--- ضع اسم المستودع هنا بين الشرطتين
+  base: '/petit/', // <--- ضع اسم المستودع هنا بين الشرطتين
   plugins: [react(), tailwindcss(), viteSingleFile()],
 })
